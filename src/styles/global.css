@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #05060a;
+  --text-primary: rgba(255,255,255,0.92);
+  --text-muted: rgba(255,255,255,0.58);
+
+  --card-bg: rgba(255,255,255,0.03);
+  --border-color: rgba(255,255,255,0.10);
+  --border-hover: rgba(255,255,255,0.18);
+
+  --glow: radial-gradient(1200px 600px at 20% 0%, rgba(255,255,255,0.06), transparent 55%);
+  --shadow: 0 18px 60px rgba(0,0,0,0.55);
+
+  --radius-card: 26px;
+  --radius-pill: 999px;
+
+  --tracking-wide: 0.35em;
+
+  /* transition timing */
+  --theme-dur: 400ms;
+  --theme-ease: ease;
+}
+
+.page[data-theme="light"] {
+  --bg: #f6f7fb;
+  --text-primary: rgba(12, 18, 28, 0.92);
+  --text-muted: rgba(12, 18, 28, 0.55);
+
+  --card-bg: rgba(255,255,255,0.85);
+  --border-color: rgba(12, 18, 28, 0.10);
+  --border-hover: rgba(12, 18, 28, 0.18);
+
+  --glow: radial-gradient(1000px 600px at 20% 0%, rgba(0,0,0,0.05), transparent 55%);
+  --shadow: 0 18px 50px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+html {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background-color var(--theme-dur) var(--theme-ease),
+              color var(--theme-dur) var(--theme-ease);
+}
+
+/* your page wrapper */
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background-color var(--theme-dur) var(--theme-ease),
+              color var(--theme-dur) var(--theme-ease);
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.75rem 3.5rem; /* matches reference’s air */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 4.5rem;
+  row-gap: 3.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 1.1fr; /* right is slightly wider */
+  }
+}
+
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-1 { margin-top: 0.25rem; }
+.space-x-4 > * + * { margin-left: 1rem; }
+.space-x-2 > * + * { margin-left: 0.5rem; }

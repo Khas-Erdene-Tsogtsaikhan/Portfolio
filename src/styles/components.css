@@ -1,0 +1,305 @@
+/* TopBar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.25rem 3.5rem;  /* more breathing room like reference */
+  border-bottom: none;       /* remove the strong bar */
+}
+
+.topbar-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+  opacity: 0.35;             /* subtle line like reference */
+}
+
+.clock {
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  opacity: 0.9;
+}
+
+.pill-button {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--theme-dur) var(--theme-ease), background var(--theme-dur) var(--theme-ease), transform var(--theme-dur) var(--theme-ease);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pill-button:hover {
+  border-color: var(--border-hover);
+  background: rgba(255,255,255,0.03);
+}
+
+.page[data-theme="light"] .pill-button {
+  background: rgba(12,18,28,0.03);
+}
+
+.pill-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* SectionLabel */
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* GlassCard */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--theme-dur) var(--theme-ease),
+              border-color var(--theme-dur) var(--theme-ease),
+              color var(--theme-dur) var(--theme-ease),
+              box-shadow var(--theme-dur) var(--theme-ease);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: radial-gradient(
+    1200px 600px at 20% 0%,
+    rgba(255,255,255,0.06),
+    transparent 55%
+  );
+  pointer-events: none;
+  opacity: 0.55; /* subtle glow */
+}
+
+/* TimelineRow */
+.timeline-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 1.1rem;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--theme-dur) var(--theme-ease),
+              border-color var(--theme-dur) var(--theme-ease),
+              color var(--theme-dur) var(--theme-ease),
+              box-shadow var(--theme-dur) var(--theme-ease);
+  text-align: left;
+}
+
+.timeline-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.timeline-row.is-selected {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-row:focus-visible {
+  outline: 1px solid rgba(255,255,255,0.22);
+  outline-offset: 2px;
+}
+
+.timeline-row + .timeline-row {
+  margin-top: 0.35rem;
+}
+
+.timeline-date {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  width: 14.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.timeline-divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+  margin: 0 1.25rem;
+  transition: background-color var(--theme-dur) var(--theme-ease);
+}
+
+.timeline-title {
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-align: right;
+  max-width: 18rem;
+}
+
+/* NowPlayingCard */
+.now-playing-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+  transition: background-color var(--theme-dur) var(--theme-ease),
+              border-color var(--theme-dur) var(--theme-ease),
+              color var(--theme-dur) var(--theme-ease),
+              box-shadow var(--theme-dur) var(--theme-ease);
+}
+
+.album-art {
+  width: 3rem;
+  height: 3rem;
+  background: #666;
+  border-radius: 8px;
+}
+
+.song-title {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.artist-name {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.last-played {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+.now-playing-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.now-playing-card-link:hover .now-playing-card {
+  border-color: var(--border-hover);
+  background: rgba(255,255,255,0.03);
+}
+
+/* Typography */
+.name {
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 3.25rem;
+}
+
+.edu-grad {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.edu-uni {
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.edu-degree {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.org-item {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Experience Details */
+.exp-item + .exp-item {
+  margin-top: 0.35rem;
+}
+
+.exp-inline-details {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    max-height 360ms cubic-bezier(.2,.9,.2,1),
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.exp-inline-details.open {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms, 80ms, 0ms;
+}
+
+.exp-inline-inner {
+  padding: 0.75rem 1.1rem 0.9rem;
+}
+
+.exp-inline-inner::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 0.9rem;
+}
+
+.page[data-theme="light"] .exp-inline-inner::before {
+  background: rgba(12,18,28,0.10);
+}
+
+.exp-role {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.exp-desc {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  max-width: 52ch;
+}
