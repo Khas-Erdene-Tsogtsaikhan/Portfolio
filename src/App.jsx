@@ -106,7 +106,7 @@ function App() {
   // Add your actual URLs here
   const linkedinUrl = "https://www.linkedin.com/in/khas-erdene-tsogtsaikhan/";
   const githubUrl = "https://github.com/Khas-Erdene221";
-  const resumeUrl = "https://yourwebsite.com/resume.pdf";
+  const resumeUrl = "https://docs.google.com/document/d/1a1jHE3EUGmP8whCG7vLvhDjgYzAbcRQNSnpYTmgP_E8/edit?usp=sharing";
   const nowPlayingUrl = "https://open.spotify.com/track/3azJifCSqg9fRij2yKIbWz"; // Replace with your Spotify/Apple Music link
 
   return (
