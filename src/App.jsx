@@ -134,7 +134,7 @@ function App() {
 
             <SectionLabel>ORGANIZATIONS & ACTIVITIES</SectionLabel>
             <div className="mb-8">
-              <p className="org-item">— Mobile Devs @ Berkeley, DS Consulting, CSUA</p>
+              <p className="org-item">— CSUA</p>
             </div>
 
             <SectionLabel>NOW PLAYING</SectionLabel>
